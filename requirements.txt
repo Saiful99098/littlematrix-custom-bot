@@ -1,0 +1,9 @@
+# LittleMatrix custom-strategy Telegram signal bot
+# python-telegram-bot v22 with the job-queue extra (APScheduler)
+# — the 1-minute scanner/resolver jobs need it.
+python-telegram-bot[job-queue]==22.*
+# Postgres driver for the existing BLUE FISH PRIME DB (DATABASE_URL).
+psycopg2-binary
+# Pillow — chart PNGs drawn locally from DB candles.
+Pillow
+python-dotenv

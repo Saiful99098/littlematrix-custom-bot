@@ -1,0 +1,35 @@
+# LittleMatrix custom-strategy Telegram bot — Render Blueprint (web service ONLY).
+# No new database here: it reuses the existing BLUE FISH PRIME
+# Postgres DB (littlematrix-db). Saiful pastes that DB's connection
+# string as DATABASE_URL in the Render Dashboard (sync: false).
+# Secrets are NEVER in this file.
+#
+# Deploy: push this folder to a NEW GitHub repo, then in Render:
+# New -> Blueprint -> pick the repo. Then set TELEGRAM_BOT_TOKEN,
+# DATABASE_URL and WEBHOOK_URL in Dashboard -> Environment, and deploy.
+#
+# Free plan note: a free web service sleeps after ~15 minutes with
+# no traffic, and the 1-minute scanner does NOT run while it
+# sleeps. For a 24/7 signal bot change plan: free -> starter
+# (about $7/month) in the Dashboard — same as the bot.
+services:
+  - type: web
+    name: littlematrix-custom-bot
+    runtime: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m custombot.main
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false
+      - key: DEFAULT_EXPIRY_MINUTES
+        value: "3"
+      - key: MAX_SIGNALS_PER_HOUR
+        value: "6"
+      - key: PYTHON_VERSION
+        value: "3.11"
