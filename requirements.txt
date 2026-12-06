@@ -1,7 +1,10 @@
 # LittleMatrix custom-strategy Telegram signal bot
 # python-telegram-bot v22 with the job-queue extra (APScheduler)
-# — the 1-minute scanner/resolver jobs need it.
-python-telegram-bot[job-queue]==22.*
+# — the 1-minute scanner/resolver jobs need it — and the webhooks
+# extra, which webhook mode on Render requires (without it PTB
+# raises "To use `start_webhook`, PTB must be installed via
+# `pip install python-telegram-bot[webhooks]`" and the deploy fails).
+python-telegram-bot[job-queue,webhooks]==22.*
 # Postgres driver for the existing BLUE FISH PRIME DB (DATABASE_URL).
 psycopg2-binary
 # Pillow — chart PNGs drawn locally from DB candles.
